@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>EU</title>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+/* NAVIGATION STYLES */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  z-index: 1000;
+}
+
+/* Navigation List */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Nav Items */
+nav li {
+  margin: 0 10px;
+}
+
+nav li a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: color 0.3s ease-in-out;
+}
+
+nav li a:hover {
+  color: #39FF14;
+}
+
+/* HAMBURGER MENU */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 2rem;
+  color: white;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav li {
+    margin: 10px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      --x-offset: 0px;
+      --y-offset: 0px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('image-removebg-preview (2).png') no-repeat center center/cover;
+      filter: blur(8px);
+      transform: translate(calc(var(--x-offset) * 0.002), calc(var(--y-offset) * 0.002));
+      z-index: -1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .hero p {
+      font-size: 1.5rem;
+      margin-top: 10px;
+      max-width: 600px;
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 20px;
+      font-size: 1.2rem;
+      animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    /* SECTION LAYOUT */
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 0 50px;
+      opacity: 0;
+      transform: scale(0.95) translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .section.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    /* Layouts */
+    .three-columns { flex-direction: row; }
+    .two-columns { flex-direction: row; }
+    .left-content,
+    .center-image,
+    .right-content {
+      padding: 20px;
+    }
+    @media (min-width: 769px) {
+      .left-content, .right-content { width: 30%; }
+      .center-image { width: 40%; }
+    }
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        padding: 0 20px;
+      }
+      .left-content, .center-image, .right-content {
+        width: 100%;
+        padding: 10px 0;
+      }
+      .center-image canvas, .center-image img {
+        max-width: 80%;
+        max-height: 60vh;
+      }
+    }
+    /* Buttons */
+    .buttons {
+      margin-top: 20px;
+    }
+    .button {
+      background: none;
+      border: 2px solid white;
+      color: white;
+      padding: 10px 20px;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    a{
+      color:white;
+      text-decoration:none;
+    }
+    .button:hover {
+      background: white;
+      color: black;
+    }
+    /* Timeline Styles */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+      padding-left: 30px;
+      border-left: 2px solid #008000;
+    }
+    .timeline-item {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .timeline-marker {
+      width: 12px;
+      height: 12px;
+      background: #00FF00;
+      border-radius: 50%;
+      position: absolute;
+      left: -7px;
+      top: 0;
+    }
+    .timeline-content {
+      padding-left: 15px;
+    }
+    .timeline-content h3 {
+      font-size: 1.5rem;
+      color: #00FF00;
+      margin-bottom: 5px;
+    }
+    .timeline-content p {
+      font-size: 1rem;
+      margin: 0;
+    }
+    
+    
+    /* Team Section */
+#team-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: black;
+}
+
+.computer {
+  width: 500px;
+  height: 350px;
+  background: black;
+  border-radius: 10px;
+  padding: 20px;
+  border: 5px solid #00ff00;
+  box-shadow: 0px 0px 20px rgba(0, 255, 0, 0.8);
+  position: relative;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+/* Optional: Flickering screen effect */
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+.screen {
+  animation: flicker 0.5s infinite alternate;
+}
+
+    /* Team Section */
+#team-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: black;
+}
+
+/* Computer Setup */
+.computer-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+    
+     #team-footer {
+    background: black;
+    color: #00FF00;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+    box-shadow: 0 -5px 15px rgba(0, 255, 0, 0.3);
+  }
+
+  .footer-content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  #team-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    font-size: 1.2rem;
+  }
+    
+
+  .team-member {
+    background: rgba(0, 255, 0, 0.1);
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #00FF00;
+    transition: transform 0.3s ease;
+  }
+
+  .team-member:hover {
+    transform: scale(1.1);
+    background: rgba(0, 255, 0, 0.3);
+  }
+
+  .copyright {
+    margin-top: 20px;
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    #team-list {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+/* Monitor */
+.monitor {
+  width: 550px;
+  height: 350px;
+  background: #222;
+  border-radius: 10px;
+  border: 10px solid #333;
+  position: relative;
+  box-shadow: 0px 10px 30px rgba(0, 255, 0, 0.4);
+}
+
+/* Screen */
+.screen {
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 5px;
+  text-align: left;
+}
+
+/* Flickering screen effect */
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+.screen {
+  animation: flicker 0.5s infinite alternate;
+}
+
+/* Keyboard */
+.keyboard {
+  width: 400px;
+  height: 80px;
+  background: black;
+  margin-top: 10px;
+  border-radius: 5px;
+  box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.2);
+}
+.footer {
+      background: #222;
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+      margin-top: 100px; /* Extra space from previous section */
+    }
+
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Typewriter Animation */
+    .typewriter-text {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: .15em solid #00FF00; /* Cursor effect */
+      font-size: 1.2em;
+      letter-spacing: .1em;
+      width: 0; /* Start hidden */
+      animation: typing 4s steps(80, end) forwards, blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      50% { border-color: transparent; }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .footer {
+        padding: 20px;
+      }
+      .typewriter-text {
+        font-size: 1em;
+      }
+    }
+    /* Tooltip for the Economy Graph */
+    #tooltip {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.8);
+      color: #00FF00;
+      border: 1px solid #00FF00;
+      padding: 5px 10px;
+      border-radius: 5px;
+      pointer-events: none;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 1000;
+    }
+    /* Economy Graph Canvas */
+    .center-image canvas {
+      border: 1px solid #00FF00;
+      background-color: #000;
+      border-radius: 8px;
+    }
+
+    .economy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px; /* Adds more space between the chart and text */
+  padding: 20px;
+}
+
+.economy .left-content {
+  flex: 1; /* Chart takes half of the available space */
+  min-width: 400px;
+}
+
+.economy .right-content {
+  flex: 1;
+  text-align: left; /* Ensures text sticks to the left */
+  max-width: 600px; /* Prevents text from stretching too far */
+}
+
+.economy .right-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.economy .right-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.economy .right-content .button-container {
+  text-align: left; /* Aligns the button properly */
+}
+    
+    
+    .circle-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: #3ae374;
+    color: black;
+    font-size: 1.5em;
+    font-weight: bold;
+    border: 4px solid #2b8a3e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 0 10px rgba(58, 227, 116, 0.8);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .circle-btn:hover {
+    background: #2b8a3e;
+    box-shadow: 0 0 15px rgba(58, 227, 116, 1);
+  }
+    
+
+ .typewriter-section {
+      background: #222;
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      margin-top: 50px; /* Space between sections */
+    }
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .typewriter-text {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 0.15em solid #00FF00; /* Cursor effect */
+      font-size: 1.2em;
+      letter-spacing: 0.1em;
+      width: 0; /* Start with hidden text */
+    }
+    /* When triggered, animate the width from 0 to 100% */
+    .typewriter-text.typing {
+      animation: typing 4s steps(120, end) forwards, blink-caret 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink-caret {
+      50% { border-color: transparent; }
+    }
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .typewriter-text {
+        font-size: 1em;
+      }
+    }
+    
+    /* MAP SECTION */
+  section.map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+
+#map {
+  width: 80vw;  /* Adjust width as needed */
+  height: 80vh; /* Adjust height as needed */
+  margin: 0 auto; /* Centers horizontally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#history">Economic Inequality & Policies</a></li>
+      <li><a href="#economy">On Going Challanges & Future Prospects</a></li>
+      <li><a href="#politics">The Future of the EU</a></li>
+      
+      
+    
+    </ul>
+  </nav>
+  
+ 
+  <section id="hero" class="hero section active">
+    <h1>Challenges That EU Faces </h1>
+    <p>Challenges That The EU Faces In the Modern Days</p>
+    <div class="scroll-indicator">↓</div>
+  </section>
+  
+ 
+  <section id="history" class="section three-columns history">
+    <div class="left-content">
+      <h2>Economic Inequality & Policies</h2>
+      <p>
+       Economic inequality describes the uneven distribution of income and opportunities among various groups within society. It differs from poverty and can be assessed through different methods, including the Gini Coefficient and ratio measures.
+      </p>
+      <div class="buttons">
+        <button class="button">Learn More</button>
+      </div>
+    </div>
+    <div class="center-image">
+    
+    </div>
+   <div class="right-content">
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <h3>European Pillar of Social Action Plan</h3>
+                <p>Introduces measures like minimum wage policies and income recommendations to reduce inequality.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <h3>European Semester</h3>
+                <p>Collaborates with EU nations to monitor and address inequality more effectively.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <h3>Financial Support</h3>
+                <p>Provides EU funding, including the European Social Fund, to support inequality reduction.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <h3>Monitoring Indicators</h3>
+                <p>Tracks inequality using key metrics like the Gini coefficient and income share ratios.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+       
+      </div>
+    </div>
+  </section>
+  
+  
+<section id="economy" class="section two-columns economy">
+  <div class="center-image">
+    <canvas id="economyGraph" width="600" height="400"></canvas>
+    
+    <br><br>
+  </div>
+ <div class="right-content">
+    <h2>Ongoing Challenges & Future Prospects</h2>
+    <p>
+        The EU faces slow growth, unemployment, and rising far-right populism. Key challenges include economic crises, migration, energy shortages, and security threats. The Ukraine conflict has strained the union, while global power shifts, particularly U.S.-China competition, impact EU interests.
+    </p>
+    <div class="buttons">
+        <button class="button">View Insights</button>
+    </div>
+</div>
+
+</section>
+
+
+<section id="politics" class="section three-columns politics">
+    <div class="left-content">
+        <h2>The Future of The EU</h2>
+        <p>
+            The EU's future is debated, with some supporting deeper integration and others predicting economic decline. Key concerns include investment shortages, geopolitical tensions, and rising populism. The 2024-2029 agenda focuses on efficiency, reindustrialization, renewable energy, and a joint army, with elections shaping its direction.
+        </p>
+        <div class="buttons">
+            <button class="button">Read More</button>
+        </div>
+    </div>
+    <div class="center-image">
+       
+    
+</section>
+
+
+ 
+
+
+  
+
+  <div id="tooltip"></div><br><br><br><br>
+  
+<a href="group.html" class="circle-btn">?</a>
+
+
+  
+<script>
+  // === Economy Graph Code ===
+  const canvas = document.getElementById('economyGraph');
+  const ctx = canvas.getContext('2d');
+
+  const data = [
+    { country: 'Romania', value: 35 },
+    { country: 'Bulgaria', value: 32 },
+    { country: 'Greece', value: 25.5 },
+    { country: 'Italy', value: 22 },
+    { country: 'Germany', value: 21 },
+    { country: 'Poland', value: 16 }
+  ];
+
+  const margin = { top: 40, right: 40, bottom: 80, left: 100 };
+  const chartWidth = canvas.width - margin.left - margin.right;
+  const chartHeight = canvas.height - margin.top - margin.bottom;
+  const maxValue = Math.max(...data.map(d => d.value));
+  const stepCount = 5;
+  const stepValue = Math.ceil(maxValue / stepCount);
+  const totalBars = data.length;
+
+
+  const barSpace = chartWidth / totalBars;
+  const barWidth = barSpace * 0.6; // Reduced width
+  const gap = barSpace * 0.4; // Increased gap
+
+  let animationProgress = 0;
+  const animationSpeed = 0.02;
+
+  function drawAxesAndGrid() {
+    ctx.strokeStyle = '#00FF00';
+    ctx.lineWidth = 2;
+
+    
+    ctx.beginPath();
+    ctx.moveTo(margin.left, canvas.height - margin.bottom);
+    ctx.lineTo(canvas.width - margin.right, canvas.height - margin.bottom);
+    ctx.stroke();
+
+  
+    ctx.beginPath();
+    ctx.moveTo(margin.left, margin.top);
+    ctx.lineTo(margin.left, canvas.height - margin.bottom);
+    ctx.stroke();
+
+
+    ctx.font = '14px Arial';
+    ctx.fillStyle = '#00FF00';
+    ctx.textAlign = 'right';
+
+    for (let i = 0; i <= stepCount; i++) {
+      const y = margin.top + (chartHeight / stepCount) * i;
+      ctx.strokeStyle = 'rgba(0,255,0,0.3)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(margin.left, y);
+      ctx.lineTo(canvas.width - margin.right, y);
+      ctx.stroke();
+      ctx.fillText(stepValue * (stepCount - i), margin.left - 10, y + 4);
+    }
+    
+    const teamMembers = [
+  { name: "Motaem", role: "Programmer - Web Design - info - research" },
+  { name: "Omar Hamza", role: "Info" },
+  { name: "Amna", role: "Research - info"},
+  { name: "Mahmoud", role: "Research - info"}
+];
+
+const teamInfoElement = document.getElementById("team-info");
+let text = "";
+
+teamMembers.forEach(member => {
+  text += `Name: ${member.name}\nRole: ${member.role}\n\n`;
+});
+
+let index = 0;
+
+function typeEffect() {
+  if (index < text.length) {
+    teamInfoElement.innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeEffect, 50); 
+  }
+}
+
+window.onload = typeEffect;
+
+
+
+
+  ctx.save();
+  ctx.translate(margin.left - 80, margin.top + chartHeight / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.fillText('Unemployment Rates (%)', 0, 0);
+  ctx.restore();
+}
+
+function drawBars(progress) {
+  data.forEach((d, i) => {
+    const fullBarHeight = (d.value / (stepCount * stepValue)) * chartHeight;
+    const animatedBarHeight = fullBarHeight * progress;
+    const x = margin.left + i * barSpace + gap / 2;
+    const y = canvas.height - margin.bottom - animatedBarHeight;
+
+    // **Draw Bars**
+    ctx.fillStyle = '#00FF00';
+    ctx.fillRect(x, y, barWidth, animatedBarHeight);
+
+    // **Bar Labels**
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.country, x + barWidth / 2, canvas.height - margin.bottom + 20);
+  });
+}
+
+function animateGraph() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawAxesAndGrid();
+  drawBars(animationProgress);
+
+  if (animationProgress < 1) {
+    animationProgress += animationSpeed;
+    requestAnimationFrame(animateGraph);
+  }
+}
+  
+    document.addEventListener("DOMContentLoaded", function() {
+      var teamSection = document.getElementById("team-section");
+      var teamText = document.getElementById("team-text");
+      
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            teamText.classList.add("typing");
+            observer.unobserve(teamSection); // Stop observing after the animation starts
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      observer.observe(teamSection);
+    });
+  
+  
+
+
+animateGraph();
+
+
+const tooltip = document.getElementById('tooltip');
+canvas.addEventListener('mousemove', function(event) {
+  const rect = canvas.getBoundingClientRect();
+  const mouseX = event.clientX - rect.left;
+  const mouseY = event.clientY - rect.top;
+  let found = false;
+
+  data.forEach((d, i) => {
+    const fullBarHeight = (d.value / (stepCount * stepValue)) * chartHeight;
+    const x = margin.left + i * barSpace + gap / 1;
+    const y = canvas.height - margin.bottom - fullBarHeight;
+
+    if (mouseX >= x && mouseX <= x + barWidth && mouseY >= y && mouseY <= canvas.height - margin.bottom) {
+      tooltip.style.display = 'block';
+      tooltip.style.left = (event.clientX + 0) + 'px';
+      tooltip.style.top = (event.clientY - 30) + 'px';
+      tooltip.innerHTML = `<strong>${d.country}</strong><br>GDP: ${d.value} Billion USD`;
+      found = true;
+    }
+  });
+
+  if (!found) {
+    tooltip.style.display = 'none';
+  }
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      } else {
+        entry.target.classList.remove('active');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(section => observer.observe(section));
+});
+
+
+document.querySelectorAll('.section .button').forEach(button => {
+  button.addEventListener('click', function() {
+    const currentSection = button.closest('.section');
+    const nextSection = currentSection.nextElementSibling;
+    if (nextSection && nextSection.classList.contains('section')) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+  
+  document.addEventListener("DOMContentLoaded", function () {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", function () {
+    navMenu.classList.toggle("show");
+  });
+});
+
+
+
+const hero = document.querySelector('.hero');
+hero.addEventListener('mousemove', (event) => {
+  const rect = hero.getBoundingClientRect();
+  const offsetX = event.clientX - (rect.left + rect.width / 4);
+  const offsetY = event.clientY - (rect.top + rect.height / 4);
+  hero.style.setProperty('--x-offset', offsetX + 'px');
+  hero.style.setProperty('--y-offset', offsetY + 'px');
+});
+
+function toggleTimeline() {
+  const horizontal = document.getElementById('timeline-horizontal');
+  const vertical = document.getElementById('timeline-vertical');
+  if (horizontal && vertical) {
+    horizontal.style.display = horizontal.style.display === 'block' ? 'none' : 'block';
+    vertical.style.display = vertical.style.display === 'block' ? 'none' : 'block';
+  }
+}
+
+  </script>
+  
+ 
+  <script type="text/javascript" src="mapdata.js"></script>
+
+  <script type="text/javascript" src="europemap.js"></script>
+</body>
+</html>

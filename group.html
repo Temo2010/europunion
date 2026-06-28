@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU</title>
+  <style>
+    /* General Page Styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: black;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* FOOTER SECTION - BMO Screen Style */
+    .footer {
+      background: black;
+      padding: 80px 20px;
+      position: relative;
+      text-align: center;
+    }
+    .bmo-screen {
+      max-width: 600px;
+      background: #3ae374;
+      padding: 40px;
+      border-radius: 12px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(58, 227, 116, 0.8);
+      font-size: 1.4em;
+      text-align: left;
+      font-family: 'Courier New', Courier, monospace;
+      color: black;
+      border: 4px solid #2b8a3e;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+
+    /* Typewriter Effect */
+    .typing {
+      border-right: 3px solid black;
+      white-space: pre-wrap;
+      overflow: hidden;
+      display: inline-block;
+      font-size: 1.2em;
+      min-height: 100px;
+      opacity: 0;
+      transition: opacity 1s ease-in;
+    }
+
+    /* Book Cover Image Style */
+    .book-cover {
+      width: 300px; /* Adjust as needed */
+      margin-top: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .book-cover:hover {
+      transform: scale(1.05);
+    }
+
+    /* BMO Screen Effect for Research Section */
+    .bmo-effect {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FOOTER SECTION -->
+  <footer class="footer" id="footer">
+    <div class="bmo-screen" id="bmo-screen">
+      <h2>Our Team:</h2>
+      <p class="typing" id="typing-text"></p>
+    </div>
+  </footer>
+
+  <!-- Research Section with BMO Screen Effect -->
+  <div id="research-screen" class="bmo-effect">
+    <a href="https://eu.docworkspace.com/d/sIFD2ht21AciTk74G" target="_blank">
+     
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Team info typewriter effect inside the BMO screen
+      const text = `- Motaem: Programmer & Web Design\n- Omar Hamza: Info\n- Amna: Research, Info, and Revision\n- Mahmoud: Research, Info, and Revision\n\nThank you! :)`;
+      const typingText = document.getElementById("typing-text");
+      const bmoScreen = document.getElementById("bmo-screen");
+      let index = 0;
+      
+      function typeEffect() {
+        if (index < text.length) {
+          typingText.innerHTML += text.charAt(index);
+          index++;
+          setTimeout(typeEffect, 50);
+        } else {
+          typingText.style.borderRight = "none"; // Remove cursor at end
+        }
+      }
+      
+      // Observer for the team info BMO screen
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            bmoScreen.style.opacity = "1";
+            bmoScreen.style.transform = "translateY(0)";
+            setTimeout(() => {
+              typingText.style.opacity = "1";
+              typeEffect();
+            }, 500);
+            observer.unobserve(bmoScreen);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      observer.observe(bmoScreen);
+
+      // Observer for the research section with BMO screen effect
+      const researchScreen = document.getElementById("research-screen");
+      const researchObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            researchScreen.style.opacity = "1";
+            researchScreen.style.transform = "translateY(0)";
+            researchObserver.unobserve(researchScreen);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      researchObserver.observe(researchScreen);
+    });
+  </script>
+
+</body>
+</html>
